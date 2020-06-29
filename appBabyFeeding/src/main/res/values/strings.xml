@@ -86,8 +86,8 @@
     <string name="chartTitleFeedHour">How much has my baby eaten?</string>
     <string name="chartTitleBB">Nursing balance chart</string>
     <string name="title_activity_show_feedingqbyhour">Feeding pattern by hour</string>
-    <string name="legendBBL">Left breast</string>
-    <string name="legendBBR">Right breast</string>
+    <string name="legendBBL">Left side</string>
+    <string name="legendBBR">Right side</string>
     <string name="legendBreastfeed">Breastfeed</string>
     <string name="legendBottlefeed">Bottlefeed</string>
     <string name="legendPumpfeed">Pumpfeed</string>

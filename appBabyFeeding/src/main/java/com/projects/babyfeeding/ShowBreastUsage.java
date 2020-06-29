@@ -47,6 +47,7 @@ public class ShowBreastUsage extends Activity implements OnTouchListener, OnLayo
 	Number[] series2Numbers={0,0};
 	int maxRangeValue = 90;
 	long minX;
+
 	long maxX;
 	long wminX;
 	long wmaxX;
