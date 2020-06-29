@@ -76,7 +76,7 @@
      <string name="title_activity_show_feeding_q">每日喂养图</string>
     <string name="menu_showFeedQbyDay">每日喂养图</string>
      <string name="menu_showFeedQbyHour">每时喂养图</string>
-    <string name="menu_showBreastU">两乳平衡图</string>
+    <string name="menu_showBreastU">喂养平衡图</string>
     <string name="title_activity_show_breast_usage">产乳平衡图</string>
     <string name="domainLabelDay">每天</string>
     <string name="domainLabelHour">每时</string>
@@ -84,7 +84,7 @@
      <string name="rangeLabelB">分钟</string>
     <string name="chartTitleFeed">宝宝吃好了吗?</string>
     <string name="chartTitleFeedHour">宝宝吃好了吗?</string>
-     <string name="chartTitleBB">产乳平衡图</string>
+     <string name="chartTitleBB">喂养平衡图</string>
     <string name="title_activity_show_feedingqbyhour">每时喂养图</string>
 	<string name="legendBBL">左乳</string>
 	<string name="legendBBR">右乳</string>
