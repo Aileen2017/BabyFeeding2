@@ -1,22 +1,14 @@
 package com.projects.babyfeeding;
 
-import java.sql.Timestamp;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
-
-import com.projects.babyfeeding.DFTimePicker.TimePickedListener;
-
-import android.net.Uri;
-import android.os.Bundle;
-import android.preference.PreferenceManager;
 import android.app.Activity;
 import android.app.DialogFragment;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.database.Cursor;
+import android.net.Uri;
+import android.os.Bundle;
+import android.preference.PreferenceManager;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.Menu;
@@ -25,6 +17,14 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+
+import com.projects.babyfeeding.DFTimePicker.TimePickedListener;
+
+import java.sql.Timestamp;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 
 public class BreastPumpActivity extends Activity implements TimePickedListener
 {
@@ -457,7 +457,7 @@ public class BreastPumpActivity extends Activity implements TimePickedListener
 		DFTimePicker dtf = DFTimePicker.newInstance();
         DialogFragment newFragment = dtf;
     	
-        newFragment.show(getFragmentManager(), "dialog");
+        newFragment.show(this.getFragmentManager(), "dialog");
     }
 	
 	@Override

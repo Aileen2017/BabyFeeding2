@@ -96,14 +96,14 @@
      	android:layout_below="@id/layout2"
  		android:id="@+id/layout1"
    		>
-    <android.support.v4.view.ViewPager
+    <androidx.viewpager.widget.ViewPager
     
     android:id="@+id/pager"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     >
    
-    <android.support.v4.view.PagerTitleStrip
+    <androidx.viewpager.widget.PagerTitleStrip
         android:id="@+id/pager_title_strip"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -114,7 +114,7 @@
         android:paddingTop="5dp"
         android:paddingBottom="5dp" />
 
-	</android.support.v4.view.ViewPager>
+	</androidx.viewpager.widget.ViewPager>
 	</LinearLayout>
     
     

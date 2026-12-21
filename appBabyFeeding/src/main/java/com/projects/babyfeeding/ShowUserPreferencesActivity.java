@@ -158,15 +158,13 @@ public class ShowUserPreferencesActivity extends Activity implements RadioGroup.
 		boolean checked = ((RadioButton) view).isChecked();
 	    
 	    // Check which radio button was clicked
-	    switch(view.getId()) {
-	        case R.id.radio_milli:
-	            if (checked)
-	                milli=true;
-	            break;
-	        case R.id.radio_ounce:
-	            if (checked)
-	                ounce=true;
-	            break;
+	    int id = view.getId();
+	    if (id == R.id.radio_milli) {
+	        if (checked)
+	            milli=true;
+	    } else if (id == R.id.radio_ounce) {
+	        if (checked)
+	            ounce=true;
 	    }
 	}
 	

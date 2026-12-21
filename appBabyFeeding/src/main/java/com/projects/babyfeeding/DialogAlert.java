@@ -1,8 +1,9 @@
 package com.projects.babyfeeding;
 
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
+
+import androidx.appcompat.app.AlertDialog;
 
 public class DialogAlert {
 	
@@ -10,7 +11,7 @@ public class DialogAlert {
 	public void newInstance(String title, String content, Context context)
 	{
 
-		AlertDialog.Builder adb=new AlertDialog.Builder(context);
+		androidx.appcompat.app.AlertDialog.Builder adb=new AlertDialog.Builder(context);
         adb.setTitle(title) ;
         adb.setIcon(R.drawable.pin);
         adb.setMessage(content);

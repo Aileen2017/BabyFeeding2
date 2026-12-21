@@ -1,18 +1,12 @@
 package com.projects.babyfeeding;
 
-import java.sql.Timestamp;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
-
-import android.net.Uri;
-import android.os.Bundle;
 import android.app.Activity;
 import android.app.DialogFragment;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.database.Cursor;
+import android.net.Uri;
+import android.os.Bundle;
 import android.view.Menu;
 import android.view.View;
 import android.view.WindowManager;
@@ -23,6 +17,12 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import com.projects.babyfeeding.DFTimePicker.TimePickedListener;
+
+import java.sql.Timestamp;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 
 
 public class BabyNappyActivity extends Activity implements RadioGroup.OnCheckedChangeListener, TimePickedListener
@@ -290,15 +290,13 @@ public class BabyNappyActivity extends Activity implements RadioGroup.OnCheckedC
 		boolean checked = ((RadioButton) view).isChecked();
 	    
 	    // Check which radio button was clicked
-	    switch(view.getId()) {
-	        case R.id.radio_dirty:
-	            if (checked)
-	                dirty=true;
-	            break;
-	        case R.id.radio_wet:
-	            if (checked)
-	                wet=true;
-	            break;
+	    int id = view.getId();
+	    if (id == R.id.radio_dirty) {
+	        if (checked)
+	            dirty=true;
+	    } else if (id == R.id.radio_wet) {
+	        if (checked)
+	            wet=true;
 	    }
 	}
 

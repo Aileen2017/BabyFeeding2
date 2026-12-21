@@ -1,12 +1,13 @@
 package com.projects.babyfeeding;
 
 
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.v4.app.DialogFragment;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.fragment.app.DialogFragment;
 
 public class AlertDialogImportData extends DialogFragment
 {
@@ -24,7 +25,7 @@ public class AlertDialogImportData extends DialogFragment
 	 	{
 			String title = getArguments().getString("title");
 	        
-	        AlertDialog.Builder adb=new AlertDialog.Builder(getActivity().getApplicationContext());
+	        androidx.appcompat.app.AlertDialog.Builder adb=new AlertDialog.Builder(getActivity().getApplicationContext());
 	        adb.setTitle(title) ;
 	        adb.setPositiveButton("Yes", new Listener1());
 	        adb.setNegativeButton("No", new Listener2());

@@ -2,11 +2,12 @@ package com.projects.babyfeeding;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.v4.app.DialogFragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+
+import androidx.fragment.app.DialogFragment;
 
 public class DialogFragmentImportPrompt extends DialogFragment
 {
@@ -17,7 +18,7 @@ public class DialogFragmentImportPrompt extends DialogFragment
 	}
 	
 	
-	static DialogFragment newInstance() 
+	static DialogFragment newInstance()
 	{
         DialogFragment f = new DialogFragmentImportPrompt();
  

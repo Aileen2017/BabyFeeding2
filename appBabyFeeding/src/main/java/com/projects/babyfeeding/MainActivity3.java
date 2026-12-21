@@ -1,5 +1,37 @@
 package com.projects.babyfeeding;
 
+import android.annotation.SuppressLint;
+import android.app.Dialog;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.database.sqlite.SQLiteDatabase;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.preference.PreferenceManager;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AlertDialog;
+import androidx.fragment.app.DialogFragment;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentStatePagerAdapter;
+import androidx.viewpager.widget.PagerTitleStrip;
+import androidx.viewpager.widget.ViewPager;
+
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -13,47 +45,8 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 
+import static androidx.core.content.FileProvider.getUriForFile;
 
-import android.Manifest;
-import android.annotation.SuppressLint;
-import android.app.AlertDialog;
-import android.app.Dialog;
-
-import android.content.ActivityNotFoundException;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.content.SharedPreferences;
-
-import android.content.pm.PackageManager;
-import android.database.sqlite.SQLiteDatabase;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Environment;
-import android.preference.PreferenceManager;
-import android.support.annotation.RequiresApi;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.app.DialogFragment;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentActivity;
-import android.support.v4.app.FragmentStatePagerAdapter;
-
-
-import android.support.v4.content.ContextCompat;
-import android.support.v4.view.PagerTitleStrip;
-import android.support.v4.view.ViewPager;
-import android.util.Log;
-import android.util.TypedValue;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.Button;
-import android.widget.TextView;
-import android.widget.Toast;
-
-import static android.support.v4.content.FileProvider.getUriForFile;
 
 public class MainActivity3 extends FragmentActivity {
 
@@ -324,67 +317,32 @@ public class MainActivity3 extends FragmentActivity {
 	@RequiresApi(api = Build.VERSION_CODES.M)
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
-		switch (item.getItemId()) {
-			case R.id.menu_item1ShowFeedQbyDay:
-				Intent intent2 = new Intent(this, ShowFeedingQActivity.class);
-				startActivity(intent2);
-				return true;
-			case R.id.menu_item1ShowFeedQbyHour:
-				Intent intent4 = new Intent(this, ShowFeedingqbyhourActivity.class);
-				startActivity(intent4);
-				return true;
-			case R.id.menu_item1ShowBreastU:
-				Intent intent3 = new Intent(this, ShowBreastUsage.class);
-				startActivity(intent3);
-				return true;
-
-			case R.id.menu_item1ExportXML:
-
-				boolean createdFile=false;
-				int REQUEST_CODE = 1;
-				if (ContextCompat.checkSelfPermission(
-						this, Manifest.permission.WRITE_EXTERNAL_STORAGE) ==
-						PackageManager.PERMISSION_GRANTED) {
-					exportToFile();
-				} //else if (shouldShowRequestPermissionRationale()) {
-				// In an educational UI, explain to the user why your app requires this
-				// permission for a specific feature to behave as expected. In this UI,
-				// include a "cancel" or "no thanks" button that allows the user to
-				// continue using your app without granting the permission.
-				//showInContextUI(...);
-				//}
-				else {
-					// You can directly ask for the permission.
-					ActivityCompat.requestPermissions(this,
-							new String[] { Manifest.permission.WRITE_EXTERNAL_STORAGE },
-							REQUEST_CODE);
-
-
-				}
-				return true;
-			case R.id.menu_item1ImportXML:
-
-				showDialogWarning();
-				return true;
-	       /* case R.id.menu_item1ShowStatistics:
-	        	Intent intent = new Intent(this, ShowStatisticsActivity.class);
-	        	startActivity(intent);
-	        	return true;*/
-	       /* case R.id.menu_item1UserPreferences:
-	        	Intent intent5 = new Intent(this, ShowUserPreferencesActivity.class);
-	        	startActivity(intent5);
-	        	return true;*/
-			case R.id.menu_item1UserPreferences:
-				Intent intentSetPref = new Intent(getApplicationContext(), UserPreferencesActivity.class);
-				startActivity(intentSetPref);
-	    	  
-	    	 /* getFragmentManager().beginTransaction()
-              .replace(android.R.id.content, new UserPreferencesFragment())
-              .commit();*/
-				return true;
-			default:
-				return super.onOptionsItemSelected(item);
+		int id = item.getItemId();
+		if (id == R.id.menu_item1ShowFeedQbyDay) {
+			Intent intent2 = new Intent(this, ShowFeedingQActivity.class);
+			startActivity(intent2);
+			return true;
+		} else if (id == R.id.menu_item1ShowFeedQbyHour) {
+			Intent intent4 = new Intent(this, ShowFeedingqbyhourActivity.class);
+			startActivity(intent4);
+			return true;
+		} else if (id == R.id.menu_item1ShowBreastU) {
+			Intent intent3 = new Intent(this, ShowBreastUsage.class);
+			startActivity(intent3);
+			return true;
+		} else if (id == R.id.menu_item1ExportXML) {
+			// Export goes to app cache and is shared via FileProvider: no storage permission needed.
+			exportToFile();
+			return true;
+		} else if (id == R.id.menu_item1ImportXML) {
+			showDialogWarning();
+			return true;
+		} else if (id == R.id.menu_item1UserPreferences) {
+			Intent intentSetPref = new Intent(getApplicationContext(), UserPreferencesActivity.class);
+			startActivity(intentSetPref);
+			return true;
 		}
+		return super.onOptionsItemSelected(item);
 	}
 
 
@@ -410,10 +368,13 @@ public class MainActivity3 extends FragmentActivity {
 			String fileNameBase=getApplicationContext().getResources().getString(R.string.fileName);
 			String fileName="BreastfeedingJournal"+dts+".xml";
 
-			String path = Environment.getExternalStorageDirectory().toString();
+			File exportDir = new File(getCacheDir(), "exports");
+			if (!exportDir.exists() && !exportDir.mkdirs()) {
+				throw new java.io.IOException("Cannot create " + exportDir);
+			}
 			OutputStream fOut = null;
 
-			File file = new File(path,fileName);
+			File file = new File(exportDir, fileName);
 
 			fOut = new FileOutputStream(file);
 			byteArrayStream.writeTo(fOut);
@@ -462,21 +423,6 @@ public class MainActivity3 extends FragmentActivity {
 
 	}
 
-	@Override
-	public void onRequestPermissionsResult(int requestCode, String[] permissions,
-										   int[] grantResults) {
-		if (grantResults.length > 0 &&
-				grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-			exportToFile();
-		}  else {
-			// Explain to the user that the feature is unavailable because
-			// the features requires a permission that the user has denied.
-			// At the same time, respect the user's decision. Don't link to
-			// system settings in an effort to convince the user to change
-			// their decision.
-		}
-
-	}
 
 
 
@@ -527,6 +473,7 @@ public class MainActivity3 extends FragmentActivity {
 	@Override
 	protected void onActivityResult(int requestCode, int resultCode, Intent data)
 	{
+		super.onActivityResult(requestCode, resultCode, data);
 		if(resultCode==RESULT_CANCELED)
 		{
 			// action cancelled
@@ -640,7 +587,7 @@ public class MainActivity3 extends FragmentActivity {
 	 * sequence.
 	 */
 	private class BFEventsListPagerAdapter extends FragmentStatePagerAdapter {
-		public BFEventsListPagerAdapter(android.support.v4.app.FragmentManager fragmentManager) {
+		public BFEventsListPagerAdapter(FragmentManager fragmentManager) {
 			super(fragmentManager);
 		}
 

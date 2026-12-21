@@ -1,20 +1,6 @@
 package com.projects.babyfeeding;
-import java.sql.Date;
-import java.sql.Timestamp;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Locale;
-import java.util.Vector;
-import java.util.concurrent.TimeUnit;
-
-import com.projects.babyfeeding.R;
 
 import android.annotation.SuppressLint;
-import android.support.v4.app.Fragment;
 import android.content.ActivityNotFoundException;
 import android.content.ContentUris;
 import android.content.Intent;
@@ -26,9 +12,23 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
+import android.widget.AdapterView.OnItemClickListener;
 import android.widget.ListView;
 import android.widget.SimpleAdapter;
-import android.widget.AdapterView.OnItemClickListener;
+
+import androidx.fragment.app.Fragment;
+
+import java.sql.Date;
+import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.Vector;
+import java.util.concurrent.TimeUnit;
 
 
 public class BFEventsListFragment2 extends Fragment {

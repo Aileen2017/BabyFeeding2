@@ -1,18 +1,15 @@
 package com.projects.babyfeeding;
 
-
 import android.app.Activity;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
-
-
 import android.view.Menu;
 import android.view.MenuItem;
 
-public class UserPreferencesActivity extends Activity implements OnSharedPreferenceChangeListener 
+public class UserPreferencesActivity extends Activity implements OnSharedPreferenceChangeListener
 {
 	UserPreferencesFragment upf;
 	@Override

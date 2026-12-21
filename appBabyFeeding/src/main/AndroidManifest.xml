@@ -1,19 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.projects.babyfeeding"
-    android:versionCode="12"
-    android:versionName="2.1" >
-
-    <uses-sdk android:targetSdkVersion="29" />
-
-
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:icon="@drawable/pin"
         android:label="@string/app_name"
-        android:theme="@style/AppTheme"
-        android:requestLegacyExternalStorage="true">
+        android:theme="@style/AppTheme">
         <provider
             android:name="com.projects.babyfeeding.BabyFeedingProvider"
             android:authorities="com.projects.babyfeeding"
@@ -21,7 +12,7 @@
             <grant-uri-permission android:pathPattern=".*" />
         </provider>
         <provider
-            android:name="android.support.v4.content.FileProvider"
+            android:name="androidx.core.content.FileProvider"
             android:authorities="com.projects.babyfeeding.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
@@ -30,10 +21,9 @@
             android:resource="@xml/file_paths" />
         </provider>
 
-
-
         <activity
             android:name="com.projects.babyfeeding.BreastFeedingActivity"
+            android:exported="false"
             android:label="@string/title_activity_breast_feeding"
             android:theme="@style/BreastFeedingDialog" >
 
@@ -57,10 +47,6 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".MainActivity2"
-            android:label="@string/title_activity_main_activity" >
-        </activity>
-        <activity
             android:name="com.projects.babyfeeding.BreastPumpActivity"
             android:label="@string/title_activity_breast_pump"
             android:theme="@style/BreastFeedingDialog" >
@@ -71,15 +57,12 @@
             android:theme="@style/BreastFeedingDialog" >
         </activity>
         <activity
-            android:name=".ExportDBActivity"
-            android:label="@string/title_activity_export_db" >
-        </activity>
-        <activity
             android:name="com.projects.babyfeeding.DisplayXMLDataActivity"
             android:label="@string/title_activity_display_xmldata" >
         </activity>
         <activity
             android:name="com.projects.babyfeeding.MainActivity3"
+            android:exported="true"
             android:label="@string/title_activity_main_activity" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -103,10 +86,6 @@
             android:name="com.projects.babyfeeding.CustomerEventActivity"
             android:label="@string/title_activity_customer_event"
             android:theme="@style/BreastFeedingDialog" >
-        </activity>
-        <activity
-            android:name=".ShowUserPreferencesActivity"
-            android:label="@string/title_activity_show_user_preferences" >
         </activity>
         <activity
             android:name="com.projects.babyfeeding.UserPreferencesActivity"

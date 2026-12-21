@@ -1,5 +1,15 @@
 package com.projects.babyfeeding;
 
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.PackageManager.NameNotFoundException;
+import android.database.Cursor;
+import android.net.Uri;
+
+import androidx.viewpager.widget.ViewPager;
+
 import java.io.BufferedReader;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -9,14 +19,6 @@ import java.sql.Timestamp;
 import java.util.Calendar;
 import java.util.HashMap;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.PackageManager.NameNotFoundException;
-import android.database.Cursor;
-import android.net.Uri;
-import android.support.v4.view.ViewPager;
 
 public class BFUtilities {
 
