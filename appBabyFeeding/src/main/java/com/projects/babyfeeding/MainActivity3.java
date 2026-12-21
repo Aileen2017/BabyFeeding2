@@ -26,7 +26,7 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
 import androidx.viewpager.widget.PagerTitleStrip;
@@ -48,7 +48,7 @@ import java.util.HashMap;
 import static androidx.core.content.FileProvider.getUriForFile;
 
 
-public class MainActivity3 extends FragmentActivity {
+public class MainActivity3 extends AppCompatActivity {
 
 
 	private static final int NUM_PAGES =500;

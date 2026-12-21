@@ -119,4 +119,7 @@
 	   <string name="prmlsS18Ounce">"oz)."</string>
 	
     
+    <string name="menu_exportChart">Exporter le graphique</string>
+    <string name="title_ExportChart">Partager le graphique</string>
+    <string name="promptChartExportFailed">Impossible d\'exporter le graphique</string>
 </resources>

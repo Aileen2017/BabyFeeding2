@@ -120,4 +120,7 @@
 	  <string name="plmlsS15Ounce">"盎司), "</string>
 	   <string name="prmlsS18Ounce">"盎司)."</string>
     
+    <string name="menu_exportChart">导出图表</string>
+    <string name="title_ExportChart">分享图表</string>
+    <string name="promptChartExportFailed">无法导出图表</string>
 </resources>

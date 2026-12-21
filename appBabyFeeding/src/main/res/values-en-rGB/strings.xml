@@ -123,4 +123,7 @@
 
 <string name="time_type__preferencesSummary_default">24 Hours</string>
  	
+    <string name="menu_exportChart">Export chart</string>
+    <string name="title_ExportChart">Share chart</string>
+    <string name="promptChartExportFailed">Could not export the chart</string>
 </resources>
